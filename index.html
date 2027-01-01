@@ -12,7 +12,7 @@
   color-scheme: light;
   --bg: #f6f6f4;
   --surface: #ffffff;
-  --surface-hover: #f0f1ee;
+  --surface-hover: #f2f3f0;
   --surface-subtle: #eeeeea;
   --ink: #14181f;
   --ink-soft: #4b5563;
@@ -20,36 +20,44 @@
   --line: rgba(20, 24, 31, 0.08);
   --line-strong: rgba(20, 24, 31, 0.14);
   --accent: #0f766e;
+  --accent-2: #0284c7;
   --accent-hover: #0d625b;
-  --accent-soft: rgba(15, 118, 110, 0.08);
+  --accent-soft: rgba(15, 118, 110, 0.09);
+  --accent-soft-2: rgba(2, 132, 199, 0.07);
   --accent-ink: #ffffff;
   --ok: #10b981;
   --danger: #e11d48;
-  --topbar-bg: rgba(246, 246, 244, 0.82);
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.04), 0 4px 12px rgba(20, 24, 31, 0.03);
-  --shadow-md: 0 12px 32px rgba(20, 24, 31, 0.08);
+  --topbar-bg: rgba(246, 246, 244, 0.78);
+  --spotlight: rgba(15, 118, 110, 0.08);
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.04), 0 6px 16px rgba(20, 24, 31, 0.03);
+  --shadow-md: 0 16px 36px rgba(20, 24, 31, 0.10);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --bounce: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0d1117;
-  --surface: #151b23;
-  --surface-hover: #1b222c;
-  --surface-subtle: #11161d;
+  --bg: #0b0f15;
+  --surface: rgba(21, 27, 35, 0.88);
+  --surface-hover: rgba(29, 37, 48, 0.94);
+  --surface-subtle: rgba(14, 19, 26, 0.85);
   --ink: #eef2f6;
   --ink-soft: #a7b0bc;
   --muted: #737e8c;
-  --line: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.14);
   --accent: #2dd4bf;
+  --accent-2: #38bdf8;
   --accent-hover: #5eead4;
-  --accent-soft: rgba(45, 212, 191, 0.10);
-  --accent-ink: #072824;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-soft-2: rgba(56, 189, 248, 0.08);
+  --accent-ink: #062522;
   --ok: #34d399;
   --danger: #fb7185;
-  --topbar-bg: rgba(13, 17, 23, 0.78);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.20);
-  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.42);
+  --topbar-bg: rgba(11, 15, 21, 0.74);
+  --spotlight: rgba(45, 212, 191, 0.11);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 22px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
 }
 
 *, *::before, *::after {
@@ -61,6 +69,7 @@
 html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -69,21 +78,67 @@ body {
   color: var(--ink);
   line-height: 1.55;
   min-height: 100vh;
-  padding: calc(68px + env(safe-area-inset-top, 0px)) 18px calc(44px + env(safe-area-inset-bottom, 0px));
-  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+  padding: calc(70px + env(safe-area-inset-top, 0px)) 18px calc(48px + env(safe-area-inset-bottom, 0px));
+  transition: background-color 0.35s var(--spring), color 0.35s var(--spring);
 }
 
-/* Latar gradasi sangat halus di bagian atas */
-body::before {
-  content: "";
+/* ---------- Ambient Aurora & Partikel Halus ---------- */
+.ambient-bg {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 360px;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  background: radial-gradient(ellipse 65% 55% at 50% -10%, var(--accent-soft), transparent 72%);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform, opacity;
+}
+
+.orb-1 {
+  width: 380px;
+  height: 380px;
+  top: -150px;
+  left: 50%;
+  margin-left: -260px;
+  background: var(--accent-soft);
+  animation: orbDrift1 14s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 340px;
+  height: 340px;
+  top: -90px;
+  left: 50%;
+  margin-left: -40px;
+  background: var(--accent-soft-2);
+  animation: orbDrift2 18s ease-in-out infinite;
+}
+
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+@keyframes orbDrift1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(42px, 24px, 0) scale(1.1); }
+  66% { transform: translate3d(-26px, 14px, 0) scale(0.96); }
+}
+
+@keyframes orbDrift2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-48px, 30px, 0) scale(1.08); }
+  75% { transform: translate3d(28px, 8px, 0) scale(0.94); }
 }
 
 main {
@@ -120,7 +175,7 @@ svg.ico {
   flex-shrink: 0;
 }
 
-/* ---------- Topbar ramping & tenang ---------- */
+/* ---------- Topbar ramping & indikator modern ---------- */
 .topbar {
   position: fixed;
   top: 0;
@@ -129,27 +184,28 @@ svg.ico {
   z-index: 100;
   padding-top: env(safe-area-inset-top, 0px);
   background: var(--topbar-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.35s var(--spring), border-color 0.35s var(--spring);
 }
 
 .topbar-inner {
-  max-width: 440px;
-  height: 50px;
+  max-width: 460px;
+  height: 56px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .status-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.74rem;
+  gap: 6px;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -157,127 +213,551 @@ svg.ico {
   min-width: 0;
 }
 
-.meta-sep {
-  opacity: 0.38;
+/* Micro-capsule untuk kelompok waktu & tanggal modern */
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ink-soft);
 }
 
+#jam {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+#tanggalSep {
+  width: 1px;
+  height: 11px;
+  background: var(--line-strong);
+  opacity: 0.9;
+  font-size: 0;
+  flex-shrink: 0;
+}
+
+#tanggal {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.tgl-hari {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(45, 212, 191, 0.22);
+}
+
+.tgl-angka {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  opacity: 0.92;
+}
+
+.meta-sep {
+  opacity: 0.35;
+}
+
+.status-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+}
+
+/* Indikator Sinyal Wi-Fi (kbps) */
+.wifi-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--ok);
+  transition: color 0.3s ease;
+}
+
+.wifi-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.wifi-svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.wifi-svg circle.dot {
+  fill: currentColor;
+  transition: opacity 0.25s ease;
+}
+
+.wifi-svg .slash {
+  stroke: var(--danger);
+  stroke-width: 2.1;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wifi-wrap.lvl-3 { color: var(--ok); }
+.wifi-wrap.lvl-3 .wifi-svg { filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.35)); }
+.wifi-wrap.lvl-3 .w-arc1 { animation: wifiWave 2.4s ease-in-out infinite 0s; }
+.wifi-wrap.lvl-3 .w-arc2 { animation: wifiWave 2.4s ease-in-out infinite 0.18s; }
+.wifi-wrap.lvl-3 .w-arc3 { animation: wifiWave 2.4s ease-in-out infinite 0.36s; }
+
+.wifi-wrap.lvl-2 { color: #f59e0b; }
+.wifi-wrap.lvl-2 .w-arc3 { opacity: 0.2; }
+
+.wifi-wrap.lvl-1 { color: #fb923c; }
+.wifi-wrap.lvl-1 .w-arc2,
+.wifi-wrap.lvl-1 .w-arc3 { opacity: 0.2; }
+
+.wifi-wrap.lvl-0 { color: var(--danger); }
+.wifi-wrap.lvl-0 .w-arc1,
+.wifi-wrap.lvl-0 .w-arc2,
+.wifi-wrap.lvl-0 .w-arc3,
+.wifi-wrap.lvl-0 circle.dot { opacity: 0.22; }
+.wifi-wrap.lvl-0 .slash { opacity: 1; }
+.wifi-wrap.lvl-0 .wifi-svg { animation: warnPulse 1.6s ease-in-out infinite; }
+
+@keyframes wifiWave {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.48; }
+}
+
+/* Indikator Baterai modern */
 .bat-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: color 0.3s ease;
 }
 
 .bat-wrap[hidden] { display: none; }
 
-.bat-ico {
-  width: 19px;
-  height: 10px;
-  border: 1.3px solid currentColor;
-  border-radius: 2.5px;
-  padding: 1px;
-  position: relative;
-  opacity: 0.75;
-}
-
-.bat-ico::after {
-  content: "";
-  position: absolute;
-  right: -3px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2px;
-  height: 4px;
-  border-radius: 0 1px 1px 0;
-  background: currentColor;
-}
-
-.bat-fill {
+.bat-svg {
+  width: 25px;
+  height: 13px;
   display: block;
-  height: 100%;
-  width: 0%;
-  border-radius: 1px;
-  background: currentColor;
-  transition: width 0.3s ease;
+  flex-shrink: 0;
+  overflow: visible;
 }
+
+.bat-body {
+  fill: rgba(255, 255, 255, 0.04);
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, stroke 0.25s ease;
+}
+
+.bat-cap {
+  fill: currentColor;
+  opacity: 0.6;
+  transition: opacity 0.25s ease;
+}
+
+.bat-fill-rect {
+  fill: currentColor;
+  transition: width 0.5s var(--spring), fill 0.3s ease;
+}
+
+.bat-gloss {
+  fill: rgba(255, 255, 255, 0.35);
+  pointer-events: none;
+  transition: width 0.5s var(--spring);
+}
+
+.bat-bolt {
+  fill: #ffffff;
+  stroke: #062522;
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  opacity: 0;
+  transform-origin: 12px 7.5px;
+  transition: opacity 0.2s ease;
+}
+
+.bat-wrap.normal .bat-fill-rect { fill: var(--accent); }
+.bat-wrap.normal { color: var(--ink-soft); }
+
+.bat-wrap.sedang { color: #f59e0b; }
+.bat-wrap.sedang .bat-fill-rect { fill: #f59e0b; }
 
 .bat-wrap.lemah { color: var(--danger); }
-.bat-wrap.lemah .bat-ico { opacity: 1; }
-.bat-wrap.cas .bat-fill { background: var(--ok); }
+.bat-wrap.lemah .bat-body,
+.bat-wrap.lemah .bat-cap { opacity: 0.95; }
+.bat-wrap.lemah .bat-fill-rect { fill: var(--danger); }
+.bat-wrap.lemah .bat-svg { animation: warnPulse 1.3s ease-in-out infinite; }
 
+.bat-wrap.cas { color: var(--ok); }
+.bat-wrap.cas .bat-body,
+.bat-wrap.cas .bat-cap { opacity: 0.92; }
+.bat-wrap.cas .bat-fill-rect { fill: var(--ok); animation: batChargeGlow 1.8s ease-in-out infinite; }
+.bat-wrap.cas .bat-bolt { opacity: 1; animation: boltPop 1.8s ease-in-out infinite; }
+
+@keyframes warnPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.95); }
+}
+
+@keyframes batChargeGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.32); }
+}
+
+@keyframes boltPop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* ---------- Tombol Musik Premium ---------- */
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .pill-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 30px;
-  padding: 0 10px;
+  gap: 7px;
+  height: 34px;
+  padding: 0 11px 0 5px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--ink-soft);
-  background: transparent;
-  border: 1px solid transparent;
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: background 0.28s var(--spring), color 0.25s var(--spring), border-color 0.28s var(--spring), box-shadow 0.3s var(--spring), transform 0.16s var(--spring);
+}
+
+.pill-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 0.65s var(--spring);
+  pointer-events: none;
 }
 
 .pill-btn:hover {
-  background: var(--surface-hover);
   color: var(--ink);
-  border-color: var(--line);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.pill-btn:hover::after {
+  transform: translateX(120%);
+}
+
+.pill-btn:active {
+  transform: scale(0.95);
 }
 
 .pill-btn.active {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: transparent;
+  color: #ecfeff;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.20), rgba(56, 189, 248, 0.14));
+  border-color: rgba(45, 212, 191, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 3px rgba(45, 212, 191, 0.08),
+    0 0 22px rgba(45, 212, 191, 0.24);
+  animation: musikBreath 2.8s ease-in-out infinite;
 }
 
-.icon-only {
-  width: 30px;
-  height: 30px;
-  padding: 0;
+@keyframes musikBreath {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 0 0 2px rgba(45, 212, 191, 0.08),
+      0 0 18px rgba(45, 212, 191, 0.20);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 0 0 4px rgba(56, 189, 248, 0.12),
+      0 0 28px rgba(45, 212, 191, 0.34);
+  }
+}
+
+/* Piringan Vinyl / Disc dengan alur & ikon play/pause */
+.musik-disc {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  border-radius: 999px;
-  color: var(--ink-soft);
-  transition: background 0.16s ease, color 0.16s ease;
-}
-
-.icon-only:hover {
-  background: var(--surface-hover);
+  background:
+    conic-gradient(from 40deg, rgba(255,255,255,0.18) 0deg 25deg, transparent 25deg 160deg, rgba(255,255,255,0.12) 160deg 190deg, transparent 190deg 360deg),
+    repeating-radial-gradient(circle, #18202c 0px, #18202c 1.6px, #0d131c 1.6px, #0d131c 3px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--ink);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.musik-disc::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pill-btn.active .musik-disc {
+  border-color: rgba(45, 212, 191, 0.65);
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
+}
+
+.pill-btn.active .musik-disc::before {
+  border-top-color: var(--accent);
+  border-right-color: var(--accent-2);
+  opacity: 0.9;
+  animation: discSpin 2.6s linear infinite;
+}
+
+.musik-center {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 23, 34, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ink);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s var(--bounce);
+}
+
+.pill-btn.active .musik-center {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: var(--accent-ink);
+  transform: scale(1.04);
+}
+
+.musik-center svg {
+  width: 8px;
+  height: 8px;
+  fill: currentColor;
+  display: block;
+}
+
+.musik-center .ico-play { margin-left: 1px; }
+.musik-center .ico-pause { display: none; }
+.pill-btn.active .musik-center .ico-play { display: none; }
+.pill-btn.active .musik-center .ico-pause { display: block; }
+
+@keyframes discSpin {
+  to { transform: rotate(360deg); }
+}
+
+.musik-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.live-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: background 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.pill-btn.active .live-dot {
+  background: var(--accent);
+  opacity: 1;
+  box-shadow: 0 0 8px var(--accent);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.6; }
+}
+
+#musikLabel {
+  max-width: 72px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Equalizer 5-bar gradasi hidup */
 .eq {
   display: inline-flex;
   align-items: flex-end;
-  gap: 1.5px;
-  height: 10px;
+  gap: 2px;
+  height: 12px;
+  margin-left: 1px;
+  flex-shrink: 0;
 }
 
 .eq b {
-  width: 2px;
-  height: 4px;
-  border-radius: 1px;
+  width: 2.2px;
+  height: 3.5px;
+  border-radius: 999px;
   background: currentColor;
-  transition: height 0.2s ease;
+  opacity: 0.35;
+  transform-origin: bottom;
+  transition: height 0.25s ease, opacity 0.25s ease;
 }
 
 .pill-btn.active .eq b {
-  animation: eq 0.75s ease-in-out infinite alternate;
+  opacity: 1;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 6px rgba(45, 212, 191, 0.45);
+  animation: eqBar 0.72s ease-in-out infinite alternate;
 }
-.pill-btn.active .eq b:nth-child(1) { height: 6px; }
-.pill-btn.active .eq b:nth-child(2) { height: 10px; animation-delay: -0.35s; }
-.pill-btn.active .eq b:nth-child(3) { height: 5px; animation-delay: -0.6s; }
+.pill-btn.active .eq b:nth-child(1) { height: 7px;  animation-duration: 0.64s; animation-delay: -0.10s; }
+.pill-btn.active .eq b:nth-child(2) { height: 12px; animation-duration: 0.78s; animation-delay: -0.45s; }
+.pill-btn.active .eq b:nth-child(3) { height: 9px;  animation-duration: 0.58s; animation-delay: -0.22s; }
+.pill-btn.active .eq b:nth-child(4) { height: 11px; animation-duration: 0.84s; animation-delay: -0.60s; }
+.pill-btn.active .eq b:nth-child(5) { height: 6px;  animation-duration: 0.68s; animation-delay: -0.35s; }
 
-@keyframes eq {
-  from { transform: scaleY(0.35); }
-  to { transform: scaleY(1); }
+@keyframes eqBar {
+  0%   { transform: scaleY(0.28); }
+  50%  { transform: scaleY(0.76); }
+  100% { transform: scaleY(1); }
+}
+
+/* Responsif layar HP: tanggal, sinyal, baterai & indikator musik tetap tampil */
+@media (max-width: 440px) {
+  .topbar-inner {
+    height: auto;
+    min-height: 54px;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .status-meta {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    column-gap: 5px;
+    font-size: 0.66rem;
+  }
+  .time-chip, .status-pills {
+    padding: 0 7px;
+    height: 24px;
+    gap: 4.5px;
+  }
+  .tgl-hari {
+    height: 14px;
+    padding: 0 4px;
+    font-size: 0.54rem;
+  }
+  .tgl-angka {
+    font-size: 0.65rem;
+  }
+  .pill-btn {
+    height: 32px;
+    padding: 0 9px 0 4px;
+    gap: 5px;
+  }
+  #musikLabel {
+    max-width: 48px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .musik-meta { display: none; }
+  .pill-btn { padding: 0 8px 0 4px; }
+}
+
+/* Badge Indikator "Sedang Memutar" di bawah Avatar */
+.now-playing-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  box-shadow: 0 4px 16px rgba(45, 212, 191, 0.12);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.95);
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s var(--spring), transform 0.35s var(--spring), max-height 0.35s var(--spring), margin-top 0.35s var(--spring), padding 0.35s var(--spring), border-width 0.2s ease;
+}
+
+body.musik-on .now-playing-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  max-height: 36px;
+  margin-top: 12px;
+  padding: 5px 12px 5px 9px;
+  border-width: 1px;
+  pointer-events: auto;
+}
+
+.now-playing-badge:hover {
+  background: rgba(45, 212, 191, 0.18);
+  border-color: rgba(45, 212, 191, 0.48);
+}
+
+.now-playing-badge .np-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: dotPulse 1.4s ease-in-out infinite;
 }
 
 /* ---------- Hero Profil ---------- */
@@ -286,24 +766,79 @@ svg.ico {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 20px 0 26px;
+  padding: 22px 0 28px;
 }
 
 .avatar-wrap {
   position: relative;
-  width: 96px;
-  height: 96px;
+  width: 102px;
+  height: 102px;
   margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+}
+
+/* Cincin gradien lembut berputar halus saat musik aktif */
+.avatar-halo {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  padding: 2px;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent 55%, var(--accent));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.28;
+  transition: opacity 0.4s ease;
+}
+
+body.musik-on .avatar-halo {
+  opacity: 0.85;
+  animation: spinSlow 6s linear infinite;
+}
+
+.avatar-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.musik-on .avatar-pulse {
+  animation: ringPulse 2.4s var(--spring) infinite;
+}
+
+body.musik-on .avatar-pulse.p2 {
+  animation-delay: 1.2s;
 }
 
 #foto {
-  width: 100%;
-  height: 100%;
+  width: 94px;
+  height: 94px;
   object-fit: cover;
   border-radius: 50%;
   display: block;
-  border: 1px solid var(--line-strong);
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--bg);
   box-shadow: var(--shadow-md);
+  transition: transform 0.35s var(--bounce);
+}
+
+.avatar-wrap:hover #foto {
+  transform: scale(1.06);
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.5; }
+  75% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
 }
 
 .profil-name {
@@ -313,19 +848,30 @@ svg.ico {
 }
 
 h1 {
-  font-size: 1.48rem;
+  font-size: 1.52rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
 
+/* Shimmer elegan pada tagline */
 .tagline {
   display: inline-block;
   margin-top: 6px;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--accent);
+  letter-spacing: 0.025em;
+  background: linear-gradient(110deg, var(--accent) 20%, var(--accent-2) 45%, var(--accent) 70%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textShimmer 5.5s ease-in-out infinite;
+}
+
+@keyframes textShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 #deskripsi {
@@ -341,7 +887,7 @@ h1 {
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--muted);
   margin: 0 2px 10px;
 }
@@ -352,28 +898,58 @@ h1 {
   gap: 10px;
 }
 
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx) var(--my), var(--spotlight), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 #daftar a {
   display: flex;
   align-items: center;
   gap: 13px;
   padding: 12px 14px;
   background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: 14px;
   color: inherit;
   text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  transition: transform 0.22s var(--spring), border-color 0.22s var(--spring), background-color 0.22s var(--spring), box-shadow 0.22s var(--spring);
 }
 
 #daftar a:hover {
   background: var(--surface-hover);
   border-color: var(--line-strong);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 #daftar a:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
 }
 
 .ikon {
@@ -385,6 +961,11 @@ h1 {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
+  transition: transform 0.3s var(--bounce);
+}
+
+#daftar a:hover .ikon {
+  transform: scale(1.08) rotate(-3deg);
 }
 
 .ikon svg {
@@ -419,12 +1000,12 @@ h1 {
 
 .link-arrow {
   color: var(--muted);
-  transition: transform 0.16s ease, color 0.16s ease;
+  transition: transform 0.24s var(--spring), color 0.2s ease;
 }
 
 #daftar a:hover .link-arrow {
-  color: var(--ink);
-  transform: translateX(3px);
+  color: var(--accent);
+  transform: translateX(4px);
 }
 
 /* ---------- Form WhatsApp ---------- */
@@ -432,9 +1013,17 @@ h1 {
   margin-top: 26px;
   padding: 20px;
   background: var(--surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--line);
   border-radius: 16px;
   box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s var(--spring), border-color 0.3s var(--spring), box-shadow 0.3s var(--spring);
+}
+
+.wa:focus-within {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
 }
 
 .wa label {
@@ -465,7 +1054,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 11px;
   outline: none;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.2s var(--spring), background-color 0.2s var(--spring), box-shadow 0.2s var(--spring);
 }
 
 .wa textarea::placeholder {
@@ -475,9 +1064,12 @@ h1 {
 .wa textarea:focus {
   border-color: var(--accent);
   background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .wa button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   margin-top: 12px;
   height: 44px;
@@ -490,27 +1082,45 @@ h1 {
   font-weight: 600;
   background: var(--accent);
   color: var(--accent-ink);
-  transition: background-color 0.16s ease, transform 0.14s ease;
+  transition: background-color 0.2s var(--spring), transform 0.18s var(--spring), box-shadow 0.2s var(--spring);
+}
+
+.wa button svg.ico {
+  transition: transform 0.25s var(--bounce);
 }
 
 .wa button:hover {
   background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+}
+
+.wa button:hover svg.ico {
+  transform: translate(3px, -2px) scale(1.06);
 }
 
 .wa button:active {
-  transform: scale(0.99);
+  transform: translateY(0) scale(0.98);
 }
 
-/* ---------- Pemberitahuan musik ---------- */
-#info {
-  min-height: 18px;
-  margin-top: 14px;
-  text-align: center;
-  font-size: 0.78rem;
-  color: var(--muted);
+/* Efek Ripple */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(0);
+  animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
 }
 
-/* ---------- Info Perangkat & Footer ---------- */
+@keyframes rippleAnim {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Footer ---------- */
 footer {
   margin-top: 22px;
   padding-top: 18px;
@@ -518,7 +1128,7 @@ footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
   font-size: 0.77rem;
   color: var(--muted);
@@ -529,7 +1139,7 @@ footer {
   color: var(--muted);
 }
 
-/* ---------- Layar Pembuka Minimalis ---------- */
+/* ---------- Layar Pembuka dengan Ring Progres ---------- */
 #loadingScreen {
   position: fixed;
   inset: 0;
@@ -542,13 +1152,52 @@ footer {
   padding: 24px;
   background: var(--bg);
   color: var(--ink);
-  transition: opacity 0.35s ease, visibility 0.35s ease;
   text-align: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s var(--spring);
+}
+
+#loadingScreen.keluar {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+}
+
+.splash-ring {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  animation: avatarPop 0.65s var(--bounce) both, softFloat 3.6s ease-in-out 0.65s infinite;
+}
+
+.splash-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.splash-ring circle.bg {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2.5;
+}
+
+.splash-ring circle.fg {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 282.74;
+  stroke-dashoffset: 282.74;
+  transition: stroke-dashoffset 0.12s linear;
 }
 
 #loadingAvatar {
-  width: 72px;
-  height: 72px;
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--line-strong);
@@ -556,9 +1205,10 @@ footer {
 }
 
 #loadingScreen strong {
-  font-size: 1.18rem;
+  font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  animation: fadeBlurUp 0.55s var(--spring) 0.1s both;
 }
 
 #loadingText {
@@ -573,7 +1223,7 @@ footer {
 }
 
 .track {
-  width: 180px;
+  width: 168px;
   height: 3px;
   border-radius: 999px;
   background: var(--line-strong);
@@ -584,28 +1234,128 @@ footer {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
   transition: width 0.08s linear;
 }
 
 #masuk {
+  position: relative;
+  overflow: hidden;
   margin-top: 6px;
-  height: 38px;
-  padding: 0 22px;
+  height: 40px;
+  padding: 0 26px;
   border-radius: 999px;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   font-weight: 600;
   background: var(--ink);
   color: var(--bg);
-  transition: transform 0.14s ease, opacity 0.16s ease;
+  box-shadow: var(--shadow-sm);
+  animation: fadeBlurUp 0.55s var(--spring) 0.18s both;
+  transition: transform 0.2s var(--bounce), opacity 0.2s ease, box-shadow 0.2s ease;
 }
 
 #masuk:hover {
-  opacity: 0.9;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--shadow-md);
 }
 
 #masuk:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
+}
+
+/* ---------- Staggered Entrance Keyframes ---------- */
+@keyframes fadeBlurUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes avatarPop {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+body:not(.ready) .topbar,
+body:not(.ready) .profil .avatar-wrap,
+body:not(.ready) .profil .profil-name,
+body:not(.ready) .profil .tagline,
+body:not(.ready) .profil #deskripsi,
+body:not(.ready) .section-label,
+body:not(.ready) #daftar a,
+body:not(.ready) .wa,
+body:not(.ready) footer {
+  opacity: 0;
+}
+
+body.ready .topbar {
+  animation: fadeDown 0.55s var(--spring) both;
+}
+
+body.ready .profil .avatar-wrap {
+  animation: avatarPop 0.72s var(--bounce) 0.08s both;
+}
+
+body.ready .profil .profil-name {
+  animation: fadeBlurUp 0.6s var(--spring) 0.16s both;
+}
+
+body.ready .profil .tagline {
+  animation: fadeBlurUp 0.6s var(--spring) 0.23s both;
+}
+
+body.ready .profil #deskripsi {
+  animation: fadeBlurUp 0.6s var(--spring) 0.30s both;
+}
+
+body.ready .section-label {
+  animation: fadeBlurUp 0.55s var(--spring) 0.35s both;
+}
+
+body.ready #daftar a {
+  animation: fadeBlurUp 0.62s var(--spring) both;
+}
+body.ready #daftar a:nth-child(1) { animation-delay: 0.40s; }
+body.ready #daftar a:nth-child(2) { animation-delay: 0.48s; }
+body.ready #daftar a:nth-child(3) { animation-delay: 0.56s; }
+body.ready #daftar a:nth-child(n+4) { animation-delay: 0.63s; }
+
+body.ready .wa {
+  animation: fadeBlurUp 0.68s var(--spring) 0.62s both;
+}
+
+body.ready footer {
+  animation: fadeBlurUp 0.6s var(--spring) 0.70s both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -613,13 +1363,28 @@ footer {
     animation: none !important;
     transition: none !important;
   }
+  #particles {
+    display: none;
+  }
 }
 </style>
 </head>
 <body>
 
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+</div>
+<canvas id="particles" aria-hidden="true"></canvas>
+
 <div id="loadingScreen" role="status" aria-live="polite">
-  <img id="loadingAvatar" alt="">
+  <div class="splash-ring">
+    <svg viewBox="0 0 96 96" aria-hidden="true">
+      <circle class="bg" cx="48" cy="48" r="45"></circle>
+      <circle class="fg" id="ringFg" cx="48" cy="48" r="45"></circle>
+    </svg>
+    <img id="loadingAvatar" alt="">
+  </div>
   <strong>dandiy_official</strong>
   <span id="loadingText" hidden>Memuat… 0%</span>
   <div class="track"><div id="loadingBar"></div></div>
@@ -629,23 +1394,49 @@ footer {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="status-meta">
-      <time id="jam">--:--</time>
-      <span class="meta-sep" aria-hidden="true">·</span>
-      <span id="tanggal"></span>
-      <span class="meta-sep" aria-hidden="true">·</span>
-      <span class="bat-wrap" id="batWrap" title="Status baterai">
-        <span class="bat-ico" id="sel"><i class="bat-fill" id="isi"></i></span>
-        <span id="persen">--%</span>
-      </span>
+      <div class="time-chip">
+        <time id="jam">--:--</time>
+        <span class="meta-sep" id="tanggalSep" aria-hidden="true">·</span>
+        <span id="tanggal"></span>
+      </div>
+      <div class="status-pills">
+        <span class="wifi-wrap lvl-3" id="wifiWrap" title="Kekuatan sinyal &amp; kecepatan jaringan">
+          <svg class="wifi-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="w-arc3" d="M2.5 8.8a15.5 15.5 0 0 1 19 0"/>
+            <path class="w-arc2" d="M6 12.6a10.5 10.5 0 0 1 12 0"/>
+            <path class="w-arc1" d="M9.4 16.3a5.2 5.2 0 0 1 5.2 0"/>
+            <circle class="dot" cx="12" cy="19.5" r="1.45"/>
+            <line class="slash" x1="4" y1="4" x2="20" y2="20"/>
+          </svg>
+          <span id="wifiSpeed">-- kbps</span>
+        </span>
+        <span class="meta-sep" id="batSep" aria-hidden="true">·</span>
+        <span class="bat-wrap normal" id="batWrap" title="Status baterai">
+          <svg class="bat-svg" viewBox="0 0 28 15" aria-hidden="true">
+            <rect class="bat-body" x="1" y="1.5" width="22.5" height="12" rx="3.2"/>
+            <path class="bat-cap" d="M25.2 5.2v4.6a1.4 1.4 0 0 0 1.3-1.4V6.6a1.4 1.4 0 0 0-1.3-1.4z"/>
+            <rect class="bat-fill-rect" id="isiRect" x="3.2" y="3.7" width="12" height="7.6" rx="1.6"/>
+            <rect class="bat-gloss" id="isiGloss" x="3.2" y="3.7" width="12" height="2.4" rx="1.2"/>
+            <path class="bat-bolt" d="M13.2 2.4L9.2 8.2h2.7l-.8 4.4 4.1-5.8h-2.8l.8-4.4z"/>
+          </svg>
+          <span id="persen">--%</span>
+        </span>
+      </div>
     </div>
 
     <div class="topbar-actions">
-      <button type="button" class="pill-btn" id="musik" aria-label="Putar atau matikan musik">
-        <span class="eq" aria-hidden="true"><b></b><b></b><b></b></span>
-        <span id="musikLabel">Musik</span>
-      </button>
-      <button type="button" class="icon-only" id="tema" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
-        <svg class="ico" id="temaIco" viewBox="0 0 24 24"></svg>
+      <button type="button" class="pill-btn" id="musik" aria-label="Putar musik" title="Putar musik" aria-pressed="false">
+        <span class="musik-disc" aria-hidden="true">
+          <span class="musik-center">
+            <svg class="ico-play" viewBox="0 0 12 12"><polygon points="2.5,1.2 10.2,6 2.5,10.8"/></svg>
+            <svg class="ico-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.8" height="9" rx="0.9"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.9"/></svg>
+          </span>
+        </span>
+        <span class="musik-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="musikLabel">Musik</span>
+        </span>
+        <span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
       </button>
     </div>
   </div>
@@ -654,19 +1445,26 @@ footer {
 <main>
   <section class="profil">
     <div class="avatar-wrap">
+      <div class="avatar-halo" aria-hidden="true"></div>
+      <div class="avatar-pulse" aria-hidden="true"></div>
+      <div class="avatar-pulse p2" aria-hidden="true"></div>
       <img id="foto" alt="Foto profil dandiy_official">
     </div>
     <div class="profil-name">
       <h1>dandiy_official</h1>
     </div>
     <span class="tagline">Preset Alight Motion &amp; Editing</span>
+    <button type="button" class="now-playing-badge" id="npBadge" aria-label="Jeda musik">
+      <span class="np-dot" aria-hidden="true"></span>
+      <span id="npText">Sedang memutar · Musik</span>
+    </button>
     <p id="deskripsi"></p>
   </section>
 
   <div class="section-label">Tautan</div>
   <nav id="daftar" aria-label="Media sosial"></nav>
 
-  <form class="wa" id="formWa">
+  <form class="wa spotlight-card" id="formWa">
     <label for="pesanWa">Hubungi via WhatsApp</label>
     <p id="descWa">Jasa edit dan Alight Motion premium bisa langsung tanyakan di sini.</p>
     <textarea id="pesanWa" aria-describedby="descWa" rows="3" placeholder="Tulis pesan kamu…" required></textarea>
@@ -675,8 +1473,6 @@ footer {
       Kirim Pesan
     </button>
   </form>
-
-  <p id="info"></p>
 
   <footer>
     <div id="daya" hidden></div>
@@ -712,8 +1508,34 @@ const LOGO = {"YouTube": "data:image/webp;base64,UklGRnQGAABXRUJQVlA4IGgGAACwIgC
 
 const arrowSvg = '<svg class="ico link-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 $("daftar").innerHTML = SOSMED.map(([n, d, u, w, i]) =>
-  `<a href="${u}" target="_blank" rel="noopener noreferrer">${LOGO[n] ? `<img class="ikon" src="${LOGO[n]}" alt="">` : `<span class="ikon" style="background:${w}"><svg viewBox="0 0 24 24">${i}</svg></span>`}<span class="link-text"><strong>${n}</strong><small>${d}</small></span>${arrowSvg}</a>`
+  `<a class="spotlight-card" href="${u}" target="_blank" rel="noopener noreferrer">${LOGO[n] ? `<img class="ikon" src="${LOGO[n]}" alt="">` : `<span class="ikon" style="background:${w}"><svg viewBox="0 0 24 24">${i}</svg></span>`}<span class="link-text"><strong>${n}</strong><small>${d}</small></span>${arrowSvg}</a>`
 ).join("");
+
+// Spotlight tracking pada kartu
+document.addEventListener("pointermove", e => {
+  const card = e.target.closest(".spotlight-card");
+  if (!card) return;
+  const r = card.getBoundingClientRect();
+  card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+  card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+});
+
+// Efek ripple saat klik tombol utama
+function pasangRipple(el) {
+  el.addEventListener("pointerdown", e => {
+    const r = el.getBoundingClientRect();
+    const s = document.createElement("span");
+    const size = Math.max(r.width, r.height);
+    s.className = "ripple";
+    s.style.width = s.style.height = size + "px";
+    s.style.left = (e.clientX - r.left - size / 2) + "px";
+    s.style.top = (e.clientY - r.top - size / 2) + "px";
+    el.appendChild(s);
+    setTimeout(() => s.remove(), 600);
+  });
+}
+pasangRipple($("masuk"));
+pasangRipple(document.querySelector(".wa button"));
 
 // Kirim pesan WhatsApp
 $("formWa").onsubmit = e => {
@@ -724,20 +1546,8 @@ $("formWa").onsubmit = e => {
   window.open(url + "?text=" + encodeURIComponent(teks), "_blank", "noopener");
 };
 
-// Tema gelap / terang
-const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>';
-const moonIcon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-
-function setTema(t) {
-  document.documentElement.dataset.theme = t;
-  $("temaIco").innerHTML = t === "dark" ? sunIcon : moonIcon;
-  $("tema").title = t === "dark" ? "Ganti ke mode terang" : "Ganti ke mode gelap";
-  try { localStorage.setItem("tema", t); } catch (e) {}
-}
-let simpan;
-try { simpan = localStorage.getItem("tema"); } catch (e) {}
-setTema(simpan || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
-$("tema").onclick = () => setTema(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+// Tema gelap default
+document.documentElement.dataset.theme = "dark";
 
 // Musik
 let ctx, timer, lagu, nyala = false, dimatikan = false;
@@ -757,9 +1567,14 @@ function mainkanAkor() {
 }
 
 function tampil() {
-  $("musik").classList.toggle("active", nyala);
+  const btn = $("musik");
+  btn.classList.toggle("active", nyala);
+  btn.setAttribute("aria-pressed", nyala ? "true" : "false");
+  btn.setAttribute("aria-label", nyala ? "Jeda musik" : "Putar musik");
+  btn.setAttribute("title", nyala ? "Jeda " + JUDUL_LAGU : "Putar musik");
+  document.body.classList.toggle("musik-on", nyala);
   $("musikLabel").textContent = nyala ? JUDUL_LAGU : "Musik";
-  $("info").textContent = nyala || dimatikan ? "" : "Ketuk layar sekali untuk memutar musik.";
+  if ($("npText")) $("npText").textContent = "Sedang memutar · " + JUDUL_LAGU;
 }
 
 async function mulai() {
@@ -792,9 +1607,16 @@ if (lagu) {
   lagu.onpause = () => { nyala = false; tampil(); };
 }
 
-$("musik").onclick = () => { if (nyala) berhenti(); else { dimatikan = false; mulai(); } };
+pasangRipple($("musik"));
+function toggleMusik() {
+  if (nyala) berhenti();
+  else { dimatikan = false; mulai(); }
+}
+$("musik").onclick = toggleMusik;
+if ($("npBadge")) $("npBadge").onclick = toggleMusik;
 ["pointerup", "keydown"].forEach(ev => addEventListener(ev, e => {
-  if (!$("musik").contains(e.target) && !$("tema").contains(e.target)) mulai();
+  const inMusik = $("musik").contains(e.target) || ($("npBadge") && $("npBadge").contains(e.target));
+  if (!inMusik) mulai();
 }));
 
 // Jam
@@ -804,15 +1626,26 @@ function perbaruiJam() {
 perbaruiJam();
 setInterval(perbaruiJam, 1000);
 
-// Baterai
-function tanpaBaterai() { $("batWrap").hidden = true; }
+// Baterai modern
+function tanpaBaterai() {
+  $("batWrap").hidden = true;
+  if ($("batSep")) $("batSep").hidden = true;
+}
 if (navigator.getBattery) navigator.getBattery().then(b => {
   const perbarui = () => {
     const p = Math.round(b.level * 100);
+    const maxW = 18.1;
+    const fillW = Math.max(1.5, (p / 100) * maxW).toFixed(2);
     $("persen").textContent = p + "%";
-    $("isi").style.width = p + "%";
-    $("batWrap").classList.toggle("lemah", p <= 20 && !b.charging);
+    $("isiRect").setAttribute("width", fillW);
+    if ($("isiGloss")) $("isiGloss").setAttribute("width", fillW);
+    const lemah = p <= 20 && !b.charging;
+    const sedang = p > 20 && p <= 35 && !b.charging;
+    $("batWrap").classList.toggle("lemah", lemah);
+    $("batWrap").classList.toggle("sedang", sedang);
     $("batWrap").classList.toggle("cas", b.charging);
+    $("batWrap").classList.toggle("normal", !lemah && !sedang && !b.charging);
+    $("batWrap").title = b.charging ? `Mengisi daya (${p}%)` : `Baterai ${p}%`;
     $("daya").hidden = !b.charging;
     $("daya").textContent = "Sedang mengisi daya";
   };
@@ -821,31 +1654,116 @@ if (navigator.getBattery) navigator.getBattery().then(b => {
 }).catch(tanpaBaterai);
 else tanpaBaterai();
 
-// Tanggal
+// Kekuatan sinyal Wi-Fi (kbps)
+const koneksi = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+function perbaruiWifi() {
+  const wrap = $("wifiWrap");
+  const label = $("wifiSpeed");
+  if (!navigator.onLine) {
+    wrap.className = "wifi-wrap lvl-0";
+    label.textContent = "0 kbps";
+    return;
+  }
+  let kbps = 0;
+  if (koneksi && typeof koneksi.downlink === "number" && koneksi.downlink > 0) {
+    kbps = Math.round(koneksi.downlink * 1000);
+  }
+  if (kbps > 0) {
+    label.textContent = kbps.toLocaleString("id-ID") + " kbps";
+    wrap.className = "wifi-wrap " + (kbps >= 1500 ? "lvl-3" : kbps >= 500 ? "lvl-2" : "lvl-1");
+  } else {
+    label.textContent = "Online";
+    wrap.className = "wifi-wrap lvl-3";
+  }
+}
+addEventListener("online", perbaruiWifi);
+addEventListener("offline", perbaruiWifi);
+if (koneksi && typeof koneksi.addEventListener === "function") {
+  koneksi.addEventListener("change", perbaruiWifi);
+} else if (koneksi) {
+  koneksi.onchange = perbaruiWifi;
+}
+perbaruiWifi();
+setInterval(perbaruiWifi, 5000);
+
+// Tanggal dengan badge hari & tooltip lengkap
 function perbaruiTanggal() {
-  $("tanggal").textContent = new Date().toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
+  const now = new Date();
+  const hari = now.toLocaleDateString("id-ID", { weekday: "short" }).replace(/\.$/,"").toUpperCase();
+  const angka = now.toLocaleDateString("id-ID", { day: "numeric", month: "short" }).replace(/\.$/,"");
+  const lengkap = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const el = $("tanggal");
+  el.innerHTML = `<span class="tgl-hari">${hari}</span><span class="tgl-angka">${angka}</span>`;
+  el.title = lengkap;
 }
 perbaruiTanggal();
 setInterval(perbaruiTanggal, 60000);
 
-// Layar pembuka
+// Partikel mikro latar belakang (sangat halus)
+(function initParticles() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("particles");
+  const cx = c.getContext("2d");
+  if (!cx) return;
+  let w = 0, h = 0;
+  const dots = Array.from({ length: 24 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    r: Math.random() * 1.6 + 0.7,
+    vx: (Math.random() - 0.5) * 0.00028,
+    vy: (Math.random() - 0.5) * 0.00028,
+    a: Math.random() * 0.45 + 0.15
+  }));
+
+  function resize() {
+    w = c.width = innerWidth;
+    h = c.height = innerHeight;
+  }
+  resize();
+  addEventListener("resize", resize);
+
+  function frame() {
+    cx.clearRect(0, 0, w, h);
+    const dark = document.documentElement.dataset.theme === "dark";
+    cx.fillStyle = dark ? "#2dd4bf" : "#0f766e";
+    for (const d of dots) {
+      d.x += d.vx;
+      d.y += d.vy;
+      if (d.x < -0.02) d.x = 1.02;
+      if (d.x > 1.02) d.x = -0.02;
+      if (d.y < -0.02) d.y = 1.02;
+      if (d.y > 1.02) d.y = -0.02;
+      cx.globalAlpha = dark ? d.a : d.a * 0.55;
+      cx.beginPath();
+      cx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+      cx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+// Layar pembuka dengan ring progres
+const CIRC = 2 * Math.PI * 45;
 $("masuk").onclick = () => {
   mulai();
   $("masuk").remove();
   $("loadingText").hidden = false;
   const layar = $("loadingScreen"), awal = performance.now();
+  const ring = $("ringFg");
   layar.classList.add("jalan");
   const interval = setInterval(() => {
     const persen = Math.min(100, Math.round((performance.now() - awal) / 14));
     $("loadingBar").style.width = persen + "%";
+    ring.style.strokeDashoffset = (CIRC * (1 - persen / 100)).toFixed(2);
     $("loadingText").textContent = "Memuat… " + persen + "%";
     if (persen === 100) {
       clearInterval(interval);
-      layar.style.opacity = "0";
-      layar.style.visibility = "hidden";
-      setTimeout(() => layar.remove(), 380);
+      layar.classList.add("keluar");
+      requestAnimationFrame(() => document.body.classList.add("ready"));
+      setTimeout(() => layar.remove(), 480);
     }
-  }, 40);
+  }, 32);
 };
 </script>
 </body>

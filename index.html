@@ -90,33 +90,65 @@ body {
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(45, 212, 191, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 90%, rgba(56, 189, 248, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 15% 75%, rgba(139, 92, 246, 0.11), transparent 60%),
+    var(--bg);
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: -40px;
+  background-image:
+    linear-gradient(rgba(45, 212, 191, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 18%, transparent 82%);
+  animation: gridDrift 18s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes gridDrift {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(44px, 44px, 0); }
 }
 
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(72px);
+  filter: blur(82px);
   will-change: transform, opacity;
+  opacity: 0.85;
 }
 
 .orb-1 {
-  width: 380px;
-  height: 380px;
-  top: -150px;
+  width: 440px;
+  height: 440px;
+  top: -160px;
   left: 50%;
-  margin-left: -260px;
-  background: var(--accent-soft);
-  animation: orbDrift1 14s ease-in-out infinite;
+  margin-left: -300px;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.28), rgba(45, 212, 191, 0.04) 70%);
+  animation: orbDrift1 13s ease-in-out infinite;
 }
 
 .orb-2 {
-  width: 340px;
-  height: 340px;
-  top: -90px;
-  left: 50%;
-  margin-left: -40px;
-  background: var(--accent-soft-2);
-  animation: orbDrift2 18s ease-in-out infinite;
+  width: 400px;
+  height: 400px;
+  top: 6%;
+  right: -140px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24), rgba(56, 189, 248, 0.03) 70%);
+  animation: orbDrift2 16s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22), rgba(56, 189, 248, 0.04) 70%);
+  animation: orbDrift3 19s ease-in-out infinite;
 }
 
 #particles {
@@ -126,19 +158,25 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.55;
+  opacity: 0.92;
 }
 
 @keyframes orbDrift1 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  33% { transform: translate3d(42px, 24px, 0) scale(1.1); }
-  66% { transform: translate3d(-26px, 14px, 0) scale(0.96); }
+  33% { transform: translate3d(68px, 42px, 0) scale(1.14); }
+  66% { transform: translate3d(-40px, 24px, 0) scale(0.94); }
 }
 
 @keyframes orbDrift2 {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  40% { transform: translate3d(-48px, 30px, 0) scale(1.08); }
-  75% { transform: translate3d(28px, 8px, 0) scale(0.94); }
+  40% { transform: translate3d(-72px, 56px, 0) scale(1.12); }
+  75% { transform: translate3d(24px, -28px, 0) scale(0.92); }
+}
+
+@keyframes orbDrift3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(84px, -48px, 0) scale(1.15); }
+  70% { transform: translate3d(24px, -18px, 0) scale(0.95); }
 }
 
 main {
@@ -191,61 +229,64 @@ svg.ico {
 }
 
 .topbar-inner {
-  max-width: 460px;
+  max-width: 472px;
   height: 56px;
   margin: 0 auto;
-  padding: 0 14px;
+  padding: 0 10px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
+  gap: 5px;
+  flex-wrap: nowrap;
 }
 
 .status-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: 0.72rem;
+  gap: 5px;
+  font-size: 0.71rem;
   font-weight: 500;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   min-width: 0;
+  flex: 0 1 auto;
 }
 
-/* Micro-capsule untuk kelompok waktu & tanggal modern */
+/* Micro-capsule untuk kelompok waktu & tanggal lengkap yang rapi */
 .time-chip {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 8px 0 9px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.5px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
   border: 1px solid var(--line);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: var(--ink-soft);
+  flex-shrink: 0;
+  line-height: 1.1;
 }
 
 #jam {
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
 }
 
 #tanggalSep {
-  width: 1px;
-  height: 11px;
-  background: var(--line-strong);
-  opacity: 0.9;
-  font-size: 0;
-  flex-shrink: 0;
+  display: none;
 }
 
 #tanggal {
   display: inline-flex;
   align-items: center;
-  gap: 4.5px;
+  gap: 4px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -253,24 +294,24 @@ svg.ico {
 .tgl-hari {
   display: inline-flex;
   align-items: center;
-  height: 16px;
-  padding: 0 5px;
+  height: 13px;
+  padding: 0 4.5px;
   border-radius: 999px;
-  font-size: 0.59rem;
+  font-size: 0.54rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(45, 212, 191, 0.22);
+  border: 1px solid rgba(45, 212, 191, 0.24);
 }
 
 .tgl-angka {
-  font-size: 0.7rem;
+  font-size: 0.63rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--ink);
-  opacity: 0.92;
+  letter-spacing: 0.005em;
+  color: var(--ink-soft);
+  white-space: nowrap;
 }
 
 .meta-sep {
@@ -280,12 +321,13 @@ svg.ico {
 .status-pills {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 9px;
+  gap: 2px;
+  height: 36px;
+  padding: 0 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--line);
+  flex-shrink: 0;
 }
 
 /* Indikator Sinyal Wi-Fi (kbps) */
@@ -668,40 +710,57 @@ svg.ico {
 }
 
 /* Responsif layar HP: tanggal, sinyal, baterai & indikator musik tetap tampil */
-@media (max-width: 440px) {
+@media (max-width: 460px) {
   .topbar-inner {
-    height: auto;
-    min-height: 54px;
-    padding: 7px 10px;
-    gap: 6px;
-  }
-  .status-meta {
-    flex-wrap: wrap;
-    row-gap: 4px;
-    column-gap: 5px;
-    font-size: 0.66rem;
-  }
-  .time-chip, .status-pills {
-    padding: 0 7px;
-    height: 24px;
-    gap: 4.5px;
-  }
-  .tgl-hari {
-    height: 14px;
-    padding: 0 4px;
-    font-size: 0.54rem;
-  }
-  .tgl-angka {
-    font-size: 0.65rem;
-  }
-  .pill-btn {
-    height: 32px;
-    padding: 0 9px 0 4px;
+    height: 56px;
+    padding: 0 8px;
     gap: 5px;
   }
-  #musikLabel {
-    max-width: 48px;
-    font-size: 0.7rem;
+  .status-meta {
+    gap: 4px;
+    font-size: 0.65rem;
+  }
+  .time-chip {
+    min-height: 34px;
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+  #jam {
+    font-size: 0.72rem;
+  }
+  .tgl-hari {
+    display: inline-flex;
+    height: 12px;
+    padding: 0 3.5px;
+    font-size: 0.5rem;
+  }
+  .tgl-angka {
+    font-size: 0.59rem;
+  }
+  .status-pills {
+    height: 34px;
+    padding: 0 6px;
+    gap: 3px;
+  }
+  .meta-sep {
+    display: none;
+  }
+  .wifi-wrap, .bat-wrap {
+    padding: 2px 3px;
+    gap: 3px;
+  }
+  #wifiSpeed {
+    max-width: 52px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pill-btn {
+    height: 30px;
+    padding: 0 7px 0 4px;
+    gap: 4px;
+  }
+  .musik-meta {
+    display: none;
   }
 }
 
@@ -1358,6 +1417,675 @@ body.ready footer {
   animation: fadeBlurUp 0.6s var(--spring) 0.70s both;
 }
 
+/* ---------- Pop-up Pemutar Lagu ---------- */
+.musik-popup {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  right: max(12px, calc(50vw - 230px + 12px));
+  z-index: 260;
+  width: min(296px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(13, 19, 28, 0.95);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 32px rgba(45, 212, 191, 0.14);
+  transform-origin: top right;
+  transform: translateY(-8px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.24s var(--spring), opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.musik-popup.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.musik-popup::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 26px;
+  width: 11px;
+  height: 11px;
+  background: rgba(13, 19, 28, 0.95);
+  border-top: 1px solid rgba(45, 212, 191, 0.28);
+  border-left: 1px solid rgba(45, 212, 191, 0.28);
+  transform: rotate(45deg);
+}
+
+.mp-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-disc {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background:
+    conic-gradient(from 40deg, rgba(255,255,255,0.2) 0deg 26deg, transparent 26deg 160deg, rgba(255,255,255,0.14) 160deg 190deg, transparent 190deg 360deg),
+    repeating-radial-gradient(circle, #182230 0px, #182230 2px, #0b1119 2px, #0b1119 4px);
+  border: 1.5px solid rgba(45, 212, 191, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.musik-popup.playing .mp-disc {
+  animation: discSpin 4s linear infinite;
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.35);
+}
+
+.mp-disc-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 2px solid #0b1119;
+}
+
+.mp-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-info strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.mp-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.musik-popup.playing .mp-status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+
+.mp-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mp-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.mp-progress-wrap {
+  margin-top: 12px;
+}
+
+.mp-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+  cursor: pointer;
+}
+
+.mp-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 2px solid #0b1119;
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.5);
+  transition: transform 0.15s ease;
+}
+
+.mp-range::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.mp-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 2px solid #0b1119;
+}
+
+.mp-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.mp-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, border-color 0.18s ease;
+}
+
+.mp-ctrl-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+  transform: scale(1.06);
+}
+
+.mp-ctrl-btn.active {
+  color: var(--accent);
+  border-color: rgba(45, 212, 191, 0.45);
+  background: var(--accent-soft);
+}
+
+.mp-play-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #052220;
+  box-shadow: 0 6px 20px rgba(45, 212, 191, 0.34);
+  transition: transform 0.18s var(--bounce), box-shadow 0.2s ease;
+}
+
+.mp-play-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 24px rgba(45, 212, 191, 0.48);
+}
+
+.mp-play-btn:active {
+  transform: scale(0.94);
+}
+
+.mp-play-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.mp-play-btn .mp-ico-play { margin-left: 2px; }
+.mp-play-btn .mp-ico-pause { display: none; }
+.musik-popup.playing .mp-play-btn .mp-ico-play { display: none; }
+.musik-popup.playing .mp-play-btn .mp-ico-pause { display: block; }
+
+.mp-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.mp-vol-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.mp-vol-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.mp-vol-pct {
+  min-width: 32px;
+  text-align: right;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Pop-up Status Indikator Atas ---------- */
+.time-chip,
+.wifi-wrap,
+.bat-wrap {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.16s var(--spring), opacity 0.2s ease;
+}
+
+.time-chip:hover {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.time-chip:active,
+.wifi-wrap:active,
+.bat-wrap:active {
+  transform: scale(0.95);
+}
+
+.wifi-wrap,
+.bat-wrap {
+  padding: 2px 5px;
+  border-radius: 999px;
+}
+
+.wifi-wrap:hover,
+.bat-wrap:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.status-popup {
+  position: fixed;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  left: max(12px, calc(50vw - 230px + 12px));
+  z-index: 260;
+  width: min(286px, calc(100vw - 24px));
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(13, 19, 28, 0.96);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), 0 0 32px rgba(45, 212, 191, 0.14);
+  transform-origin: top left;
+  transform: translateY(-8px) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.24s var(--spring), opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.status-popup.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.status-popup::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--arrow-x, 28px);
+  width: 11px;
+  height: 11px;
+  background: rgba(13, 19, 28, 0.96);
+  border-top: 1px solid rgba(45, 212, 191, 0.28);
+  border-left: 1px solid rgba(45, 212, 191, 0.28);
+  transform: rotate(45deg);
+}
+
+.sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sp-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sp-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  border: 1px solid rgba(45, 212, 191, 0.25);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.sp-ico svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sp-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.sp-sub {
+  font-size: 0.71rem;
+  color: var(--ink-soft);
+}
+
+.sp-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.sp-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.sp-big {
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.sp-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  margin: 8px 0 10px;
+}
+
+.sp-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.35s var(--spring), background 0.25s ease;
+}
+
+.sp-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+.sp-row span {
+  color: var(--muted);
+}
+
+.sp-row strong {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.sp-badge.ok { color: #34d399; background: rgba(52, 211, 153, 0.14); }
+.sp-badge.warn { color: #fbbf24; background: rgba(251, 191, 36, 0.14); }
+.sp-badge.bad { color: #fb7185; background: rgba(251, 113, 133, 0.14); }
+
+/* ---------- Pop-up Status Profil & Aksi Tombol ---------- */
+.avatar-wrap,
+.profil-name h1 {
+  cursor: pointer;
+}
+
+.profil-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ok);
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s var(--spring);
+}
+
+.profil-status-pill:hover {
+  background: rgba(52, 211, 153, 0.18);
+  border-color: rgba(52, 211, 153, 0.45);
+  transform: translateY(-1px);
+}
+
+.profil-status-pill .ps-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 8px var(--ok);
+  animation: dotPulse 1.6s ease-in-out infinite;
+}
+
+.center-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 290;
+  background: rgba(5, 9, 16, 0.46);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.center-popup-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.center-popup {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 300;
+  width: min(320px, calc(100vw - 28px));
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(13, 19, 28, 0.97);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.68), 0 0 36px rgba(45, 212, 191, 0.16);
+  transform: translate(-50%, -46%) scale(0.94);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.26s var(--spring), opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.center-popup.open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cp-profile-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.cp-avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(45, 212, 191, 0.55);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  margin-bottom: 10px;
+}
+
+.cp-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cp-tag {
+  font-size: 0.76rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.cp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cp-btn {
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.16s var(--spring), background 0.2s ease, border-color 0.2s ease;
+}
+
+.cp-btn:active { transform: scale(0.96); }
+
+.cp-btn-primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #052220;
+  border: none;
+}
+
+.cp-btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.cp-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cp-close-abs {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+}
+
+.cp-close-abs:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+
+.status-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(14px);
+  z-index: 360;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ecfeff;
+  background: rgba(13, 19, 28, 0.96);
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s var(--spring);
+  white-space: nowrap;
+}
+
+.status-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -1372,8 +2100,10 @@ body.ready footer {
 <body>
 
 <div class="ambient-bg" aria-hidden="true">
+  <div class="ambient-grid"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
 </div>
 <canvas id="particles" aria-hidden="true"></canvas>
 
@@ -1394,13 +2124,13 @@ body.ready footer {
 <header class="topbar">
   <div class="topbar-inner">
     <div class="status-meta">
-      <div class="time-chip">
+      <div class="time-chip" id="timeChip" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" title="Lihat detail waktu &amp; tanggal">
         <time id="jam">--:--</time>
         <span class="meta-sep" id="tanggalSep" aria-hidden="true">·</span>
         <span id="tanggal"></span>
       </div>
       <div class="status-pills">
-        <span class="wifi-wrap lvl-3" id="wifiWrap" title="Kekuatan sinyal &amp; kecepatan jaringan">
+        <span class="wifi-wrap lvl-3" id="wifiWrap" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" title="Lihat status jaringan">
           <svg class="wifi-svg" viewBox="0 0 24 24" aria-hidden="true">
             <path class="w-arc3" d="M2.5 8.8a15.5 15.5 0 0 1 19 0"/>
             <path class="w-arc2" d="M6 12.6a10.5 10.5 0 0 1 12 0"/>
@@ -1411,7 +2141,7 @@ body.ready footer {
           <span id="wifiSpeed">-- kbps</span>
         </span>
         <span class="meta-sep" id="batSep" aria-hidden="true">·</span>
-        <span class="bat-wrap normal" id="batWrap" title="Status baterai">
+        <span class="bat-wrap normal" id="batWrap" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false" title="Lihat status baterai">
           <svg class="bat-svg" viewBox="0 0 28 15" aria-hidden="true">
             <rect class="bat-body" x="1" y="1.5" width="22.5" height="12" rx="3.2"/>
             <path class="bat-cap" d="M25.2 5.2v4.6a1.4 1.4 0 0 0 1.3-1.4V6.6a1.4 1.4 0 0 0-1.3-1.4z"/>
@@ -1442,6 +2172,174 @@ body.ready footer {
   </div>
 </header>
 
+<div class="musik-popup" id="musikPopup" role="dialog" aria-label="Pemutar musik">
+  <div class="mp-head">
+    <div class="mp-disc" aria-hidden="true"><div class="mp-disc-core"></div></div>
+    <div class="mp-info">
+      <strong id="mpTitle">Musik</strong>
+      <span class="mp-status">
+        <span class="mp-status-dot" aria-hidden="true"></span>
+        <span id="mpStatusText">Dijeda</span>
+      </span>
+    </div>
+    <button type="button" class="mp-close" id="mpClose" aria-label="Tutup pop-up musik">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="mp-progress-wrap">
+    <input type="range" class="mp-range" id="mpSeek" min="0" max="100" value="0" aria-label="Posisi lagu">
+    <div class="mp-times">
+      <span id="mpCurrent">0:00</span>
+      <span id="mpDuration">0:00</span>
+    </div>
+  </div>
+
+  <div class="mp-controls">
+    <button type="button" class="mp-ctrl-btn" id="mpBack" title="Mundur 10 detik" aria-label="Mundur 10 detik">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+    </button>
+    <button type="button" class="mp-play-btn" id="mpPlay" aria-label="Putar atau jeda musik">
+      <svg class="mp-ico-play" viewBox="0 0 12 12"><polygon points="2.5,1.2 10.2,6 2.5,10.8"/></svg>
+      <svg class="mp-ico-pause" viewBox="0 0 12 12"><rect x="2" y="1.5" width="2.8" height="9" rx="0.9"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.9"/></svg>
+    </button>
+    <button type="button" class="mp-ctrl-btn" id="mpFwd" title="Maju 10 detik" aria-label="Maju 10 detik">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+    </button>
+    <button type="button" class="mp-ctrl-btn active" id="mpLoop" title="Ulangi lagu" aria-label="Ulangi lagu" aria-pressed="true">
+      <svg class="ico" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    </button>
+  </div>
+
+  <div class="mp-volume-row">
+    <button type="button" class="mp-vol-btn" id="mpMute" aria-label="Bisukan atau aktifkan suara">
+      <svg class="ico" id="mpVolIco" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    </button>
+    <input type="range" class="mp-range" id="mpVolume" min="0" max="100" value="50" aria-label="Volume musik">
+    <span class="mp-vol-pct" id="mpVolPct">50%</span>
+  </div>
+</div>
+
+<div class="status-popup" id="timePopup" role="dialog" aria-label="Status waktu dan tanggal">
+  <div class="sp-head">
+    <div class="sp-title-wrap">
+      <div class="sp-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+      </div>
+      <div>
+        <div class="sp-title">Waktu &amp; Tanggal</div>
+        <div class="sp-sub" id="tpGreeting">Selamat datang</div>
+      </div>
+    </div>
+    <button type="button" class="sp-close" data-close-popup="timePopup" aria-label="Tutup pop-up waktu">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sp-big" id="tpClock">--:--:--</div>
+  <div class="sp-bar"><div class="sp-bar-fill" id="tpDayBar"></div></div>
+  <div class="sp-rows">
+    <div class="sp-row"><span>Tanggal</span><strong id="tpDate">-</strong></div>
+    <div class="sp-row"><span>Zona Waktu</span><strong id="tpTz">-</strong></div>
+    <div class="sp-row"><span>Progres Hari Ini</span><strong id="tpDayPct">0%</strong></div>
+  </div>
+</div>
+
+<div class="status-popup" id="wifiPopup" role="dialog" aria-label="Status jaringan">
+  <div class="sp-head">
+    <div class="sp-title-wrap">
+      <div class="sp-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M2.5 8.8a15.5 15.5 0 0 1 19 0"/><path d="M6 12.6a10.5 10.5 0 0 1 12 0"/><path d="M9.4 16.3a5.2 5.2 0 0 1 5.2 0"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div>
+        <div class="sp-title">Status Jaringan</div>
+        <div class="sp-sub" id="wpSub">Memeriksa koneksi…</div>
+      </div>
+    </div>
+    <button type="button" class="sp-close" data-close-popup="wifiPopup" aria-label="Tutup pop-up jaringan">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sp-big" id="wpSpeed">-- kbps</div>
+  <div class="sp-rows">
+    <div class="sp-row"><span>Status</span><strong id="wpState"><span class="sp-badge ok">Online</span></strong></div>
+    <div class="sp-row"><span>Tipe Koneksi</span><strong id="wpType">-</strong></div>
+    <div class="sp-row"><span>Latensi (RTT)</span><strong id="wpRtt">-</strong></div>
+    <div class="sp-row"><span>Hemat Data</span><strong id="wpSave">-</strong></div>
+  </div>
+</div>
+
+<div class="status-popup" id="batPopup" role="dialog" aria-label="Status baterai">
+  <div class="sp-head">
+    <div class="sp-title-wrap">
+      <div class="sp-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><line x1="22" y1="10" x2="22" y2="14"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="sp-title">Status Baterai</div>
+        <div class="sp-sub" id="bpSub">Memantau daya…</div>
+      </div>
+    </div>
+    <button type="button" class="sp-close" data-close-popup="batPopup" aria-label="Tutup pop-up baterai">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="sp-big" id="bpLevel">--%</div>
+  <div class="sp-bar"><div class="sp-bar-fill" id="bpBar"></div></div>
+  <div class="sp-rows">
+    <div class="sp-row"><span>Status</span><strong id="bpState">-</strong></div>
+    <div class="sp-row"><span>Kondisi</span><strong id="bpCond">-</strong></div>
+    <div class="sp-row"><span>Estimasi Waktu</span><strong id="bpEta">-</strong></div>
+  </div>
+</div>
+
+<div class="center-popup-backdrop" id="centerBackdrop" aria-hidden="true"></div>
+
+<div class="center-popup" id="profilePopup" role="dialog" aria-modal="true" aria-label="Status profil dandiy_official">
+  <button type="button" class="cp-close-abs" id="ppClose" aria-label="Tutup pop-up profil">
+    <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="cp-profile-top">
+    <img class="cp-avatar" id="ppAvatar" alt="dandiy_official">
+    <div class="cp-name">dandiy_official</div>
+    <div class="cp-tag">Preset Alight Motion &amp; Editing</div>
+    <span class="sp-badge ok" style="margin-top:8px">● Online &amp; Aktif</span>
+  </div>
+  <div class="sp-rows">
+    <div class="sp-row"><span>Bio</span><strong id="ppBio" style="max-width:170px">Preset AM &amp; jasa edit</strong></div>
+    <div class="sp-row"><span>Tautan Aktif</span><strong id="ppLinksCount">3 Sosmed</strong></div>
+    <div class="sp-row"><span>Status Musik</span><strong id="ppMusic">Dijeda</strong></div>
+    <div class="sp-row"><span>Waktu Lokal</span><strong id="ppTime">--:--</strong></div>
+  </div>
+  <div class="cp-actions">
+    <button type="button" class="cp-btn cp-btn-ghost" id="ppCopyHandle">Salin Handle</button>
+    <a class="cp-btn cp-btn-primary" id="ppWaLink" href="https://wa.me/6281230716009" target="_blank" rel="noopener noreferrer">Chat WA ↗</a>
+  </div>
+</div>
+
+<div class="center-popup" id="actionPopup" role="dialog" aria-modal="true" aria-label="Status tombol">
+  <button type="button" class="cp-close-abs" id="apClose" aria-label="Tutup pop-up status">
+    <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <div class="sp-head" style="margin-bottom:8px;padding-right:26px">
+    <div class="sp-title-wrap">
+      <div class="sp-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div>
+        <div class="sp-title" id="apTitle">Status Aksi</div>
+        <div class="sp-sub" id="apSub">Siap dijalankan</div>
+      </div>
+    </div>
+  </div>
+  <div class="sp-rows" id="apRows"></div>
+  <div class="cp-actions">
+    <button type="button" class="cp-btn cp-btn-ghost" id="apCopy">Salin</button>
+    <a class="cp-btn cp-btn-primary" id="apOpen" href="#" target="_blank" rel="noopener noreferrer">Buka ↗</a>
+  </div>
+</div>
+
+<div class="status-toast" id="statusToast" role="status" aria-live="polite"></div>
+
 <main>
   <section class="profil">
     <div class="avatar-wrap">
@@ -1454,6 +2352,10 @@ body.ready footer {
       <h1>dandiy_official</h1>
     </div>
     <span class="tagline">Preset Alight Motion &amp; Editing</span>
+    <button type="button" class="profil-status-pill" id="profileStatusBtn" aria-haspopup="dialog" aria-expanded="false">
+      <span class="ps-dot" aria-hidden="true"></span>
+      <span>Online · Lihat Status Profil</span>
+    </button>
     <button type="button" class="now-playing-badge" id="npBadge" aria-label="Jeda musik">
       <span class="np-dot" aria-hidden="true"></span>
       <span id="npText">Sedang memutar · Musik</span>
@@ -1608,20 +2510,145 @@ if (lagu) {
 }
 
 pasangRipple($("musik"));
+const musikPopup = $("musikPopup");
+const mpTitle = $("mpTitle");
+const mpStatusText = $("mpStatusText");
+const mpSeek = $("mpSeek");
+const mpCurrent = $("mpCurrent");
+const mpDuration = $("mpDuration");
+const mpPlay = $("mpPlay");
+const mpBack = $("mpBack");
+const mpFwd = $("mpFwd");
+const mpLoop = $("mpLoop");
+const mpClose = $("mpClose");
+const mpVolume = $("mpVolume");
+const mpVolPct = $("mpVolPct");
+const mpMute = $("mpMute");
+let lastVolume = 0.5;
+
+if (mpTitle) mpTitle.textContent = JUDUL_LAGU;
+
+function fmtTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ":" + (s < 10 ? "0" + s : s);
+}
+
+const origTampil = tampil;
+tampil = function() {
+  origTampil();
+  if (musikPopup) musikPopup.classList.toggle("playing", nyala);
+  if (mpStatusText) mpStatusText.textContent = nyala ? "Sedang diputar" : "Dijeda";
+};
+
 function toggleMusik() {
   if (nyala) berhenti();
   else { dimatikan = false; mulai(); }
 }
-$("musik").onclick = toggleMusik;
-if ($("npBadge")) $("npBadge").onclick = toggleMusik;
+
+function togglePopup() {
+  const willOpen = !musikPopup.classList.contains("open");
+  musikPopup.classList.toggle("open", willOpen);
+  $("musik").setAttribute("aria-expanded", willOpen ? "true" : "false");
+  if (willOpen && !nyala && !dimatikan) mulai();
+}
+
+function closePopup() {
+  musikPopup.classList.remove("open");
+  $("musik").setAttribute("aria-expanded", "false");
+}
+
+$("musik").onclick = e => {
+  e.stopPropagation();
+  togglePopup();
+};
+if ($("npBadge")) $("npBadge").onclick = e => {
+  e.stopPropagation();
+  togglePopup();
+};
+mpClose.onclick = closePopup;
+mpPlay.onclick = toggleMusik;
+
+mpBack.onclick = () => {
+  if (lagu && isFinite(lagu.duration)) lagu.currentTime = Math.max(0, lagu.currentTime - 10);
+};
+mpFwd.onclick = () => {
+  if (lagu && isFinite(lagu.duration)) lagu.currentTime = Math.min(lagu.duration, lagu.currentTime + 10);
+};
+
+mpLoop.onclick = () => {
+  const next = mpLoop.getAttribute("aria-pressed") !== "true";
+  mpLoop.setAttribute("aria-pressed", next ? "true" : "false");
+  mpLoop.classList.toggle("active", next);
+  if (lagu) lagu.loop = next;
+};
+
+function applyVolume(val) {
+  const v = Math.max(0, Math.min(1, val));
+  if (lagu) lagu.volume = v;
+  const pct = Math.round(v * 100);
+  mpVolume.value = pct;
+  mpVolPct.textContent = pct + "%";
+  const ico = $("mpVolIco");
+  if (ico) {
+    ico.innerHTML = pct === 0
+      ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'
+      : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>';
+  }
+}
+
+mpVolume.oninput = () => {
+  const v = Number(mpVolume.value) / 100;
+  if (v > 0) lastVolume = v;
+  applyVolume(v);
+};
+
+mpMute.onclick = () => {
+  if (Number(mpVolume.value) > 0) {
+    lastVolume = Number(mpVolume.value) / 100;
+    applyVolume(0);
+  } else {
+    applyVolume(lastVolume || 0.5);
+  }
+};
+
+mpSeek.oninput = () => {
+  if (lagu && isFinite(lagu.duration) && lagu.duration > 0) {
+    lagu.currentTime = (Number(mpSeek.value) / 100) * lagu.duration;
+  }
+};
+
+if (lagu) {
+  lagu.addEventListener("loadedmetadata", () => {
+    mpDuration.textContent = fmtTime(lagu.duration);
+  });
+  lagu.addEventListener("timeupdate", () => {
+    if (isFinite(lagu.duration) && lagu.duration > 0) {
+      mpSeek.value = (lagu.currentTime / lagu.duration) * 100;
+      mpCurrent.textContent = fmtTime(lagu.currentTime);
+      mpDuration.textContent = fmtTime(lagu.duration);
+    }
+  });
+}
+
+document.addEventListener("click", e => {
+  if (!musikPopup.classList.contains("open")) return;
+  const inside = musikPopup.contains(e.target) || $("musik").contains(e.target) || ($("npBadge") && $("npBadge").contains(e.target));
+  if (!inside) closePopup();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && musikPopup.classList.contains("open")) closePopup();
+});
+
 ["pointerup", "keydown"].forEach(ev => addEventListener(ev, e => {
-  const inMusik = $("musik").contains(e.target) || ($("npBadge") && $("npBadge").contains(e.target));
+  const inMusik = $("musik").contains(e.target) || musikPopup.contains(e.target) || ($("npBadge") && $("npBadge").contains(e.target));
   if (!inMusik) mulai();
 }));
 
 // Jam
 function perbaruiJam() {
-  $("jam").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false }).replace(/\./g, ":");
+  $("jam").textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).replace(/\./g, ":");
 }
 perbaruiJam();
 setInterval(perbaruiJam, 1000);
@@ -1689,8 +2716,8 @@ setInterval(perbaruiWifi, 5000);
 // Tanggal dengan badge hari & tooltip lengkap
 function perbaruiTanggal() {
   const now = new Date();
-  const hari = now.toLocaleDateString("id-ID", { weekday: "short" }).replace(/\.$/,"").toUpperCase();
-  const angka = now.toLocaleDateString("id-ID", { day: "numeric", month: "short" }).replace(/\.$/,"");
+  const hari = now.toLocaleDateString("id-ID", { weekday: "short" }).replace(/\.$/, "").toUpperCase();
+  const angka = now.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }).replace(/\./g, "");
   const lengkap = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const el = $("tanggal");
   el.innerHTML = `<span class="tgl-hari">${hari}</span><span class="tgl-angka">${angka}</span>`;
@@ -1699,45 +2726,200 @@ function perbaruiTanggal() {
 perbaruiTanggal();
 setInterval(perbaruiTanggal, 60000);
 
-// Partikel mikro latar belakang (sangat halus)
+// Animasi Latar Belakang: Konstelasi Interaktif + Gelombang Aurora + Bintang Jatuh
 (function initParticles() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const c = $("particles");
   const cx = c.getContext("2d");
   if (!cx) return;
-  let w = 0, h = 0;
-  const dots = Array.from({ length: 24 }, () => ({
-    x: Math.random(),
-    y: Math.random(),
-    r: Math.random() * 1.6 + 0.7,
-    vx: (Math.random() - 0.5) * 0.00028,
-    vy: (Math.random() - 0.5) * 0.00028,
-    a: Math.random() * 0.45 + 0.15
-  }));
+
+  let w = 0, h = 0, dpr = 1, t = 0;
+  const palette = ["#2dd4bf", "#38bdf8", "#a78bfa", "#5eead4"];
+  const pointer = { x: -9999, y: -9999, active: false };
 
   function resize() {
-    w = c.width = innerWidth;
-    h = c.height = innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    c.width = Math.floor(w * dpr);
+    c.height = Math.floor(h * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
   resize();
   addEventListener("resize", resize);
 
-  function frame() {
+  addEventListener("pointermove", e => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+  }, { passive: true });
+  addEventListener("pointerleave", () => { pointer.active = false; });
+
+  const count = Math.min(54, Math.max(32, Math.floor((innerWidth * innerHeight) / 14000)));
+  const nodes = Array.from({ length: count }, (_, i) => ({
+    x: Math.random() * innerWidth,
+    y: Math.random() * innerHeight,
+    vx: (Math.random() - 0.5) * 0.42,
+    vy: (Math.random() - 0.5) * 0.42,
+    r: Math.random() * 1.9 + 0.9,
+    phase: Math.random() * Math.PI * 2,
+    color: palette[i % palette.length],
+    baseA: Math.random() * 0.45 + 0.35
+  }));
+
+  // Bintang jatuh (meteor halus)
+  let meteors = [];
+  let nextMeteorAt = performance.now() + 2600;
+  function spawnMeteor() {
+    const startX = Math.random() * w * 0.85;
+    const startY = Math.random() * h * 0.35;
+    const speed = 6 + Math.random() * 4;
+    const angle = Math.PI / 5 + (Math.random() - 0.5) * 0.18;
+    meteors.push({
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: 75 + Math.random() * 55,
+      life: 1,
+      decay: 0.016 + Math.random() * 0.01,
+      color: Math.random() > 0.4 ? "#5eead4" : "#7dd3fc"
+    });
+  }
+
+  function drawAuroraWave(yBase, amp, freq, speed, color, alpha) {
+    cx.beginPath();
+    cx.moveTo(0, h);
+    const step = Math.max(22, w / 28);
+    for (let x = 0; x <= w + step; x += step) {
+      const y = yBase
+        + Math.sin(x * freq + t * speed) * amp
+        + Math.cos(x * freq * 0.6 - t * speed * 0.7) * (amp * 0.45);
+      cx.lineTo(x, y);
+    }
+    cx.lineTo(w, h);
+    cx.closePath();
+    const grad = cx.createLinearGradient(0, yBase - amp * 2, 0, h);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, "rgba(11, 15, 21, 0)");
+    cx.globalAlpha = alpha;
+    cx.fillStyle = grad;
+    cx.fill();
+  }
+
+  function frame(now) {
+    const musicOn = document.body.classList.contains("musik-on");
+    t += musicOn ? 0.022 : 0.012;
     cx.clearRect(0, 0, w, h);
-    const dark = document.documentElement.dataset.theme === "dark";
-    cx.fillStyle = dark ? "#2dd4bf" : "#0f766e";
-    for (const d of dots) {
-      d.x += d.vx;
-      d.y += d.vy;
-      if (d.x < -0.02) d.x = 1.02;
-      if (d.x > 1.02) d.x = -0.02;
-      if (d.y < -0.02) d.y = 1.02;
-      if (d.y > 1.02) d.y = -0.02;
-      cx.globalAlpha = dark ? d.a : d.a * 0.55;
+
+    // 1. Gelombang aurora halus di bagian bawah
+    drawAuroraWave(h * 0.78, musicOn ? 38 : 26, 0.0042, 0.9, "rgba(45, 212, 191, 0.22)", musicOn ? 0.34 : 0.22);
+    drawAuroraWave(h * 0.84, musicOn ? 32 : 22, 0.0055, -0.75, "rgba(56, 189, 248, 0.22)", musicOn ? 0.32 : 0.2);
+    drawAuroraWave(h * 0.9,  musicOn ? 26 : 18, 0.0068, 1.15, "rgba(167, 139, 250, 0.2)", musicOn ? 0.28 : 0.18);
+
+    // 2. Pergerakan & garis konstelasi
+    const linkDist = Math.min(125, Math.max(85, w * 0.16));
+    const speedBoost = musicOn ? 1.45 : 1;
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx * speedBoost;
+      a.y += a.vy * speedBoost;
+      if (a.x < -12) a.x = w + 12;
+      if (a.x > w + 12) a.x = -12;
+      if (a.y < -12) a.y = h + 12;
+      if (a.y > h + 12) a.y = -12;
+
+      // Daya tarik lembut ke kursor/sentuhan
+      if (pointer.active) {
+        const pdx = pointer.x - a.x;
+        const pdy = pointer.y - a.y;
+        const pd = Math.hypot(pdx, pdy);
+        if (pd > 0 && pd < 140) {
+          cx.beginPath();
+          cx.moveTo(a.x, a.y);
+          cx.lineTo(pointer.x, pointer.y);
+          cx.strokeStyle = "#5eead4";
+          cx.lineWidth = 0.9;
+          cx.globalAlpha = (1 - pd / 140) * 0.32;
+          cx.stroke();
+        }
+      }
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const d = Math.hypot(dx, dy);
+        if (d < linkDist) {
+          cx.beginPath();
+          cx.moveTo(a.x, a.y);
+          cx.lineTo(b.x, b.y);
+          cx.strokeStyle = a.color;
+          cx.lineWidth = 0.7;
+          cx.globalAlpha = (1 - d / linkDist) * (musicOn ? 0.28 : 0.19);
+          cx.stroke();
+        }
+      }
+    }
+
+    // 3. Gambar titik bintang bercahaya
+    for (const n of nodes) {
+      const pulse = 0.72 + Math.sin(t * 2.2 + n.phase) * 0.28;
+      const rad = n.r * (musicOn ? 1.18 : 1) * (0.9 + pulse * 0.2);
+
+      // Halo lembut
       cx.beginPath();
-      cx.arc(d.x * w, d.y * h, d.r, 0, Math.PI * 2);
+      cx.arc(n.x, n.y, rad * 3.1, 0, Math.PI * 2);
+      cx.fillStyle = n.color;
+      cx.globalAlpha = n.baseA * pulse * 0.16;
+      cx.fill();
+
+      // Inti bintang
+      cx.beginPath();
+      cx.arc(n.x, n.y, rad, 0, Math.PI * 2);
+      cx.fillStyle = n.color;
+      cx.globalAlpha = n.baseA * pulse;
       cx.fill();
     }
+
+    // 4. Bintang jatuh (shooting star)
+    if (now >= nextMeteorAt) {
+      spawnMeteor();
+      nextMeteorAt = now + 3200 + Math.random() * 4200;
+    }
+    for (let i = meteors.length - 1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx;
+      m.y += m.vy;
+      m.life -= m.decay;
+      if (m.life <= 0 || m.x > w + 120 || m.y > h + 120) {
+        meteors.splice(i, 1);
+        continue;
+      }
+      const norm = Math.hypot(m.vx, m.vy) || 1;
+      const tx = m.x - (m.vx / norm) * m.len;
+      const ty = m.y - (m.vy / norm) * m.len;
+      const grad = cx.createLinearGradient(m.x, m.y, tx, ty);
+      grad.addColorStop(0, m.color);
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      cx.beginPath();
+      cx.moveTo(m.x, m.y);
+      cx.lineTo(tx, ty);
+      cx.strokeStyle = grad;
+      cx.lineWidth = 2;
+      cx.lineCap = "round";
+      cx.globalAlpha = m.life * 0.85;
+      cx.stroke();
+
+      cx.beginPath();
+      cx.arc(m.x, m.y, 2.2, 0, Math.PI * 2);
+      cx.fillStyle = "#ffffff";
+      cx.globalAlpha = m.life;
+      cx.fill();
+    }
+
+    cx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -1765,6 +2947,364 @@ $("masuk").onclick = () => {
     }
   }, 32);
 };
+
+
+// ========= Pop-up Status untuk Setiap Indikator Atas =========
+(function initStatusPopups() {
+  const timeChip = $("timeChip");
+  const wifiWrap = $("wifiWrap");
+  const batWrap = $("batWrap");
+
+  const popups = {
+    time: { el: $("timePopup"), trigger: timeChip },
+    wifi: { el: $("wifiPopup"), trigger: wifiWrap },
+    bat:  { el: $("batPopup"),  trigger: batWrap }
+  };
+
+  function closeAll(exceptKey) {
+    Object.keys(popups).forEach(k => {
+      if (k === exceptKey) return;
+      popups[k].el.classList.remove("open");
+      popups[k].trigger.setAttribute("aria-expanded", "false");
+    });
+    if (exceptKey !== "musik" && typeof closePopup === "function") {
+      try { closePopup(); } catch (e) {}
+    }
+  }
+
+  function positionArrow(key) {
+    const p = popups[key];
+    if (!p || !p.el || !p.trigger) return;
+    const tRect = p.trigger.getBoundingClientRect();
+    const pRect = p.el.getBoundingClientRect();
+    const center = tRect.left + tRect.width / 2;
+    const arrowX = Math.max(18, Math.min(pRect.width - 28, center - pRect.left - 5));
+    p.el.style.setProperty("--arrow-x", arrowX + "px");
+  }
+
+  function updateTimePopup() {
+    const now = new Date();
+    const h = now.getHours();
+    const greet = h < 5 ? "Selamat malam" : h < 11 ? "Selamat pagi" : h < 15 ? "Selamat siang" : h < 18 ? "Selamat sore" : "Selamat malam";
+    $("tpGreeting").textContent = greet + "!";
+    $("tpClock").textContent = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).replace(/\./g, ":");
+    $("tpDate").textContent = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    let tz = "Lokal";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Lokal"; } catch (e) {}
+    $("tpTz").textContent = tz;
+    const secs = h * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const pct = Math.round((secs / 86400) * 100);
+    $("tpDayBar").style.width = pct + "%";
+    $("tpDayPct").textContent = pct + "%";
+  }
+
+  function updateWifiPopup() {
+    const online = navigator.onLine;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const kbps = (online && conn && typeof conn.downlink === "number" && conn.downlink > 0)
+      ? Math.round(conn.downlink * 1000) : 0;
+
+    if (!online) {
+      $("wpSub").textContent = "Tidak ada koneksi internet";
+      $("wpSpeed").textContent = "0 kbps";
+      $("wpState").innerHTML = '<span class="sp-badge bad">Offline</span>';
+    } else if (kbps > 0) {
+      const qual = kbps >= 1500 ? "Koneksi cepat & stabil" : kbps >= 500 ? "Koneksi sedang" : "Koneksi lambat";
+      const cls = kbps >= 1500 ? "ok" : kbps >= 500 ? "warn" : "bad";
+      $("wpSub").textContent = qual;
+      $("wpSpeed").textContent = kbps >= 1000 ? (kbps / 1000).toFixed(1).replace(".", ",") + " Mbps" : kbps.toLocaleString("id-ID") + " kbps";
+      $("wpState").innerHTML = `<span class="sp-badge ${cls}">Online</span>`;
+    } else {
+      $("wpSub").textContent = "Terhubung ke jaringan";
+      $("wpSpeed").textContent = "Online";
+      $("wpState").innerHTML = '<span class="sp-badge ok">Online</span>';
+    }
+
+    $("wpType").textContent = (conn && (conn.type || conn.effectiveType))
+      ? String(conn.type || conn.effectiveType).toUpperCase()
+      : "Tidak tersedia";
+    $("wpRtt").textContent = (conn && typeof conn.rtt === "number" && conn.rtt > 0)
+      ? conn.rtt + " ms"
+      : "Tidak tersedia";
+    $("wpSave").textContent = (conn && typeof conn.saveData === "boolean")
+      ? (conn.saveData ? "Aktif" : "Nonaktif")
+      : "Tidak tersedia";
+  }
+
+  function fmtBatEta(sec) {
+    if (!isFinite(sec) || sec <= 0) return "Tidak diketahui";
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    return h > 0 ? `${h} jam ${m} mnt` : `${m} menit`;
+  }
+
+  function updateBatPopup() {
+    if (!navigator.getBattery) {
+      $("bpSub").textContent = "Sensor tidak didukung";
+      $("bpLevel").textContent = "--%";
+      $("bpState").textContent = "Tidak tersedia";
+      $("bpCond").textContent = "-";
+      $("bpEta").textContent = "-";
+      return;
+    }
+    navigator.getBattery().then(b => {
+      const p = Math.round(b.level * 100);
+      $("bpLevel").textContent = p + "%";
+      $("bpBar").style.width = p + "%";
+      if (b.charging) {
+        $("bpBar").style.background = "linear-gradient(90deg, #10b981, #34d399)";
+        $("bpSub").textContent = p >= 100 ? "Daya sudah penuh" : "Sedang mengisi daya";
+        $("bpState").innerHTML = '<span class="sp-badge ok">Mengisi</span>';
+        $("bpEta").textContent = p >= 100 ? "Penuh" : fmtBatEta(b.chargingTime);
+      } else {
+        const cls = p <= 20 ? "bad" : p <= 35 ? "warn" : "ok";
+        const label = p <= 20 ? "Lemah" : p <= 35 ? "Sedang" : "Normal";
+        $("bpBar").style.background = p <= 20 ? "#fb7185" : p <= 35 ? "#f59e0b" : "linear-gradient(90deg, var(--accent), var(--accent-2))";
+        $("bpSub").textContent = "Menggunakan daya baterai";
+        $("bpState").innerHTML = `<span class="sp-badge ${cls}">${label}</span>`;
+        $("bpEta").textContent = fmtBatEta(b.dischargingTime);
+      }
+      $("bpCond").textContent = p <= 20 && !b.charging ? "Segera isi daya" : p >= 80 ? "Sangat baik" : "Cukup";
+    }).catch(() => {});
+  }
+
+  function toggleStatus(key) {
+    const p = popups[key];
+    if (!p) return;
+    const willOpen = !p.el.classList.contains("open");
+    closeAll(willOpen ? key : null);
+    if (willOpen) {
+      if (key === "time") updateTimePopup();
+      if (key === "wifi") updateWifiPopup();
+      if (key === "bat") updateBatPopup();
+      p.el.classList.add("open");
+      p.trigger.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(() => positionArrow(key));
+    } else {
+      p.el.classList.remove("open");
+      p.trigger.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  Object.keys(popups).forEach(key => {
+    const { trigger } = popups[key];
+    trigger.addEventListener("click", e => {
+      e.stopPropagation();
+      toggleStatus(key);
+    });
+    trigger.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleStatus(key);
+      }
+    });
+  });
+
+  // Close when clicking the musik button too
+  $("musik").addEventListener("click", () => closeAll("musik"));
+
+  document.querySelectorAll("[data-close-popup]").forEach(btn => {
+    btn.addEventListener("click", () => closeAll(null));
+  });
+
+  document.addEventListener("click", e => {
+    const inside = Object.values(popups).some(p => p.el.contains(e.target) || p.trigger.contains(e.target));
+    if (!inside) closeAll(null);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeAll(null);
+  });
+
+  // Live refresh while open
+  setInterval(() => {
+    if (popups.time.el.classList.contains("open")) updateTimePopup();
+    if (popups.wifi.el.classList.contains("open")) updateWifiPopup();
+    if (popups.bat.el.classList.contains("open")) updateBatPopup();
+  }, 1000);
+})();
+
+// ========= Pop-up Status Profil & Setiap Tombol (Kecuali Loading) =========
+(function initAllButtonPopups() {
+  const backdrop = $("centerBackdrop");
+  const profilePopup = $("profilePopup");
+  const actionPopup = $("actionPopup");
+  const toastEl = $("statusToast");
+  const ppAvatar = $("ppAvatar");
+  const ppBio = $("ppBio");
+  const ppLinksCount = $("ppLinksCount");
+  const ppMusic = $("ppMusic");
+  const ppTime = $("ppTime");
+  const ppWaLink = $("ppWaLink");
+  const ppCopyHandle = $("ppCopyHandle");
+  const ppClose = $("ppClose");
+  const apClose = $("apClose");
+  const apTitle = $("apTitle");
+  const apSub = $("apSub");
+  const apRows = $("apRows");
+  const apCopy = $("apCopy");
+  const apOpen = $("apOpen");
+
+  let toastTimer = null;
+  let currentCopyText = "";
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+  }
+
+  function copyStr(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    } catch (e) {}
+    return Promise.resolve();
+  }
+
+  function closeCenterPopups() {
+    backdrop.classList.remove("open");
+    profilePopup.classList.remove("open");
+    actionPopup.classList.remove("open");
+    const btn = $("profileStatusBtn");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function closeTopPopups() {
+    ["timePopup", "wifiPopup", "batPopup"].forEach(id => {
+      const el = $(id);
+      if (el) el.classList.remove("open");
+    });
+    if (typeof closePopup === "function") {
+      try { closePopup(); } catch (e) {}
+    }
+  }
+
+  function openProfilePopup() {
+    closeTopPopups();
+    actionPopup.classList.remove("open");
+    ppAvatar.src = $("foto").src;
+    ppBio.textContent = DESKRIPSI.length > 46 ? DESKRIPSI.slice(0, 44) + "…" : DESKRIPSI;
+    ppLinksCount.textContent = SOSMED.length + " Sosmed";
+    ppMusic.textContent = nyala ? "Sedang diputar" : "Dijeda";
+    ppTime.textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false }).replace(/\./g, ":");
+    ppWaLink.href = LINK_WA;
+    backdrop.classList.add("open");
+    profilePopup.classList.add("open");
+    const btn = $("profileStatusBtn");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+  }
+
+  function openActionPopup({ title, sub, rows, openUrl, openLabel, copyValue, copyLabel }) {
+    closeTopPopups();
+    profilePopup.classList.remove("open");
+    apTitle.textContent = title;
+    apSub.textContent = sub;
+    apRows.innerHTML = rows.map(([k, v]) => `<div class="sp-row"><span>${k}</span><strong>${v}</strong></div>`).join("");
+    apOpen.href = openUrl;
+    apOpen.textContent = openLabel || "Buka ↗";
+    currentCopyText = copyValue || openUrl;
+    apCopy.textContent = copyLabel || "Salin Link";
+    backdrop.classList.add("open");
+    actionPopup.classList.add("open");
+  }
+
+  // Trigger Pop-up Profil dari foto, nama, dan badge status profil
+  const avatarWrap = document.querySelector(".avatar-wrap");
+  const profilName = document.querySelector(".profil-name h1");
+  const profileStatusBtn = $("profileStatusBtn");
+  [avatarWrap, profilName, profileStatusBtn].forEach(el => {
+    if (!el) return;
+    el.addEventListener("click", e => {
+      e.stopPropagation();
+      openProfilePopup();
+    });
+  });
+
+  ppCopyHandle.addEventListener("click", () => {
+    copyStr("@dandiy_official").then(() => showToast("Handle @dandiy_official disalin!"));
+  });
+  ppClose.addEventListener("click", closeCenterPopups);
+  apClose.addEventListener("click", closeCenterPopups);
+  backdrop.addEventListener("click", closeCenterPopups);
+  apCopy.addEventListener("click", () => {
+    copyStr(currentCopyText).then(() => showToast("Berhasil disalin!"));
+  });
+  apOpen.addEventListener("click", () => {
+    showToast("Membuka tautan…");
+    setTimeout(closeCenterPopups, 250);
+  });
+
+  // Pop-up Status untuk setiap tombol tautan sosial media (YouTube, TikTok, Instagram)
+  $("daftar").querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      const name = (link.querySelector("strong") || {}).textContent || "Tautan";
+      const handle = (link.querySelector("small") || {}).textContent || "";
+      const url = link.href;
+      openActionPopup({
+        title: name,
+        sub: "Tautan resmi terverifikasi",
+        rows: [
+          ["Status", '<span class="sp-badge ok">Aktif</span>'],
+          ["Akun", handle],
+          ["Tujuan", name]
+        ],
+        openUrl: url,
+        openLabel: `Buka ${name} ↗`,
+        copyValue: url,
+        copyLabel: "Salin Link"
+      });
+    });
+  });
+
+  // Override form WhatsApp submit agar menampilkan pop-up status yang rapi
+  $("formWa").onsubmit = e => {
+    e.preventDefault();
+    const teks = $("pesanWa").value.trim();
+    if (!teks) {
+      showToast("Tulis pesan terlebih dahulu!");
+      $("pesanWa").focus();
+      return;
+    }
+    const base = LINK_WA.split("?")[0];
+    const fullUrl = base + "?text=" + encodeURIComponent(teks);
+    const preview = teks.length > 36 ? teks.slice(0, 34) + "…" : teks;
+    openActionPopup({
+      title: "Kirim WhatsApp",
+      sub: "Pesan siap dikirim ke admin",
+      rows: [
+        ["Status", '<span class="sp-badge ok">Siap Kirim</span>'],
+        ["Penerima", "+62 812-3071-6009"],
+        ["Isi Pesan", preview]
+      ],
+      openUrl: fullUrl,
+      openLabel: "Kirim Sekarang ↗",
+      copyValue: teks,
+      copyLabel: "Salin Pesan"
+    });
+  };
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeCenterPopups();
+  });
+})();
+
 </script>
 </body>
 </html>
